@@ -1,7 +1,11 @@
 """Elige proveedor y modelo para un rol segun la dificultad y la cuota que queda.
 
   python enrutar.py <scout|builder|arquitecto> [--dificultad baja|media|alta] [--confirmada]
-                    [--proveedores claude,codex,antigravity]
+                    [--proveedores claude,codex,antigravity] [--modelo proveedor:modelo[:esfuerzo]]
+
+Eleccion del usuario: --modelo, o la opcion modelo_<rol> del plugin (CLAUDE_PLUGIN_OPTION_MODELO_<ROL>), manda
+sobre la tabla. Se valida contra lo que ofrece cada CLI (python modelos.py los lista); con poca cuota se usa igual,
+con aviso, porque la pidio el usuario.
 
 Reglas (especificacion 5.4):
   scout      siempre dificultad baja
@@ -16,12 +20,14 @@ Salida: JSON con proveedor, modelo, esfuerzo, queda, descartados y aviso.
 """
 import argparse
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cuota  # noqa: E402
+import modelos  # noqa: E402
 
 # shortcut: umbrales de la especificacion [O]; calibrar con las mediciones del banco.
 UMBRAL_5H, UMBRAL_SEMANA = 15, 10
@@ -87,18 +93,39 @@ def elegir(rol, dificultad, est, habilitados, instalados, confirmada=False):
                      "queda": None if queda < 0 else queda}
 
 
+def forzar(rol, spec, est, habilitados, instalados, cat):
+    """La eleccion del usuario para un rol; si no sirve, proveedor None y el motivo (sin elegir otro a escondidas)."""
+    salida = {"rol": rol, "elegido_por": "usuario", "descartados": []}
+    try:
+        prov, modelo, esfuerzo = modelos.interpretar(spec)
+    except ValueError as error:
+        return salida | {"proveedor": None, "aviso": str(error)}
+    motivo = ("no habilitado" if prov not in habilitados else "CLI no instalada" if prov not in instalados
+              else modelos.validar(prov, modelo, esfuerzo, cat))
+    if motivo:
+        return salida | {"proveedor": None, "aviso": f"{spec}: {motivo}"}
+    salida |= {"proveedor": prov, "modelo": modelo, "esfuerzo": esfuerzo, "queda": est[prov]["queda"]}
+    poca = _motivo_exclusion(prov, est[prov], habilitados, instalados)
+    return salida | ({"aviso": f"lo pediste igual, pero a {prov} le {poca}"} if poca else {})
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("rol", choices=("scout", "builder", "arquitecto"))
     ap.add_argument("--dificultad", choices=("baja", "media", "alta"), default="media")
     ap.add_argument("--confirmada", action="store_true")
     ap.add_argument("--proveedores", default="claude,codex,antigravity")
+    ap.add_argument("--modelo", help="proveedor:modelo[:esfuerzo], p. ej. codex:gpt-6.2-sol:high o antigravity:gemini-4-neon-high")
     a = ap.parse_args(argv)
     habilitados = {p.strip() for p in a.proveedores.split(",") if p.strip()}
     instalados = {p for p, exe in CLI.items() if shutil.which(exe)}
     lectores = {"claude": cuota.claude, "codex": cuota.codex, "antigravity": cuota.antigravity}
     est = {p: leer() if p in habilitados else cuota._sin_dato("no habilitado") for p, leer in lectores.items()}
-    print(json.dumps(elegir(a.rol, a.dificultad, est, habilitados, instalados, a.confirmada)))
+    spec = a.modelo or os.environ.get(f"CLAUDE_PLUGIN_OPTION_MODELO_{a.rol.upper()}", "").strip()
+    if spec:
+        print(json.dumps(forzar(a.rol, spec, est, habilitados, instalados, modelos.catalogo())))
+    else:
+        print(json.dumps(elegir(a.rol, a.dificultad, est, habilitados, instalados, a.confirmada)))
 
 
 if __name__ == "__main__":

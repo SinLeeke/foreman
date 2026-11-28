@@ -38,6 +38,24 @@
       "min": 0,
       "max": 1
     },
+    "modelo_scout": {
+      "type": "string",
+      "title": "Modelo fijo para scout",
+      "description": "proveedor:modelo[:esfuerzo], p. ej. codex:gpt-6-luna:low. Vacio = automatico. Lista: python core/foreman/modelos.py",
+      "default": ""
+    },
+    "modelo_builder": {
+      "type": "string",
+      "title": "Modelo fijo para builder",
+      "description": "proveedor:modelo[:esfuerzo], p. ej. antigravity:gemini-4-hydrogen-medium. Vacio = automatico.",
+      "default": ""
+    },
+    "modelo_arquitecto": {
+      "type": "string",
+      "title": "Modelo fijo para arquitecto (planear)",
+      "description": "proveedor:modelo[:esfuerzo], p. ej. codex:gpt-6.2-astra:high. Vacio = automatico.",
+      "default": ""
+    },
     "proveedores": {
       "type": "string",
       "title": "Proveedores habilitados",
