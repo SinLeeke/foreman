@@ -40,6 +40,18 @@ def de_claude(d: dict) -> dict:
     return r
 
 
+def de_antigravity(d: dict) -> dict:
+    """Lee el JSON final de `agy -p --output-format json` (usage con input/output/thinking/cache_read)."""
+    r = _vacio("antigravity")
+    u = d.get("usage") or {}
+    dur = d.get("duration_seconds")
+    r.update(sesion=d.get("conversation_id"), turnos=d.get("num_turns") or 0,
+             duracion_ms=round(dur * 1000) if dur is not None else None, error=d.get("status") not in (None, "SUCCESS"),
+             entrada=u.get("input_tokens", 0), cache_leida=u.get("cache_read_tokens", 0),
+             salida=u.get("output_tokens", 0), razonamiento=u.get("thinking_tokens", 0))
+    return r
+
+
 def de_codex(ruta) -> dict:
     """Lee un archivo de sesion de Codex (~/.codex/sessions/.../rollout-*.jsonl).
 

@@ -20,3 +20,7 @@ bench/complejo_sqlite/calibration.json
 # Borradores de diseno (conceptos de logo y animaciones de prueba); en el repo va solo lo que usa el README
 docs/logo/conceptos*/
 docs/readme/propuestas/
+
+# Copias de trabajo y mediciones de las olas (datos locales)
+.orquestar/ola/
+.orquestar/medicion/
