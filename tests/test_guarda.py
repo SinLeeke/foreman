@@ -96,3 +96,29 @@ class Cli(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BotDeOla(Base):
+    """Un `claude -p` lanzado por ola.py: sin agent_id ni agent_type, con FOREMAN_ROL en el entorno."""
+
+    def setUp(self):
+        super().setUp()
+        self.transcript.parent.mkdir(parents=True, exist_ok=True)
+        lineas = [{"type": "summary"}, {"type": "user", "message": {"role": "user", "content": ENCARGO}}]
+        self.transcript.write_text("\n".join(json.dumps(x) for x in lineas) + "\n", encoding="utf-8")
+
+    def evento_bot(self, ruta):
+        e = self.evento(ruta)
+        del e["agent_id"], e["agent_type"]
+        return e
+
+    def test_con_foreman_rol_lee_el_encargo_de_la_sesion(self):
+        from unittest import mock
+        with mock.patch.dict("os.environ", {"FOREMAN_ROL": "builder"}):
+            self.assertIsNone(guarda.revisar(self.evento_bot("src/a.py")))
+            self.assertIn("Fuera de tus archivos", json.dumps(guarda.revisar(self.evento_bot("src/c.py")), ensure_ascii=False))
+
+    def test_sin_foreman_rol_no_toca_la_sesion_normal(self):
+        from unittest import mock
+        with mock.patch.dict("os.environ", {"FOREMAN_ROL": ""}):
+            self.assertIsNone(guarda.revisar(self.evento_bot("src/c.py")))

@@ -21,13 +21,23 @@ from turnos import TRASPASO, _rol  # noqa: E402
 LINEA = re.compile(r"^\s*ARCHIVOS:\s*(.*)$", re.MULTILINE)
 
 
+def _primer_mensaje(ruta):
+    """Primer mensaje del usuario en un registro .jsonl de Claude Code (el encargo)."""
+    with open(ruta, encoding="utf-8") as f:
+        for linea in f:
+            e = json.loads(linea)
+            if e.get("type", "user") == "user" and isinstance(e.get("message"), dict):
+                return e["message"].get("content")
+    return None
+
+
 def _encargo(d):
-    # shortcut: depende del formato del registro de Claude Code 2.1.332 (<sesion>/subagents/agent-<id>.jsonl,
-    # primera linea = encargo); si cambia, la guarda deniega todo y el mensaje lo dice.
-    ruta = Path(d.get("transcript_path") or "").with_suffix("") / "subagents" / f"agent-{d.get('agent_id')}.jsonl"
+    # shortcut: depende del formato del registro de Claude Code 2.1.332 (<sesion>/subagents/agent-<id>.jsonl para
+    # subagentes; la sesion misma para un bot de ola sin agent_id); si cambia, la guarda deniega todo y el mensaje lo dice.
+    sesion = Path(d.get("transcript_path") or "")
+    ruta = sesion.with_suffix("") / "subagents" / f"agent-{d.get('agent_id')}.jsonl" if d.get("agent_id") else sesion
     try:
-        with open(ruta, encoding="utf-8") as f:
-            contenido = json.loads(f.readline()).get("message", {}).get("content")
+        contenido = _primer_mensaje(ruta)
     except (OSError, ValueError, AttributeError):
         return None
     if isinstance(contenido, list):

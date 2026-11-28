@@ -38,7 +38,11 @@ def limites(rol):
 
 def _rol(d):
     plugin, _, rol = (d.get("agent_type") or "").rpartition(":")
-    return rol if plugin == "foreman" and rol in LIMITES else None
+    if plugin == "foreman" and rol in LIMITES:
+        return rol
+    # Bot de una ola (`claude -p` lanzado por ola.py): no es subagente, pero trae FOREMAN_ROL en el entorno.
+    env = os.environ.get("FOREMAN_ROL", "")
+    return env if not d.get("agent_type") and env in LIMITES else None
 
 
 def _limpio(s):
