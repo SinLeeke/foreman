@@ -129,52 +129,65 @@ def grafico_cuota():
     return "\n".join(s)
 
 
-# Ola real en voybus (28-11-2026): la skill ux-interaccion aplicada a tres pantallas, un bot por proveedor.
-# Fuente: <voybus>/.orquestar/medicion/ola-20261128-003244.json (paralelo) y ola-20261128-003525.json (serie).
-# paso, pantalla, proveedor, modelo, inicio s, duracion s, tokens de salida. Las 6 corridas: solo su archivo, typecheck OK.
+# Ola real (28-11-2026): una skill de diseno de interaccion aplicada a tres pantallas de una app, un bot por proveedor,
+# la misma ola en serie y en paralelo con los mismos modelos. Datos: bench/olas/resultados/ux-tres-pantallas-*.json.
+# proveedor, modelo, inicio s, duracion s. En los dos modos las 3 terminaron, cada bot solo en su archivo, typecheck OK.
 OLA = {
-    "paralelo": {"pared": 147.8, "pasos": [("perfil", "Profile.tsx", "claude", "Sonnet · medium", 0, 65.7, 8342),
-                                           ("viaje", "Trip.tsx", "codex", "Terra · medium", 0, 67.5, 1392),
-                                           ("lineas", "Lines.tsx", "antigravity", "Hydrogen · medium", 0, 147.8, 15637)]},
-    "serie": {"pared": 253.5, "pasos": [("perfil", "Profile.tsx", "claude", "Sonnet · medium", 0, 56.6, 7114),
-                                        ("viaje", "Trip.tsx", "codex", "Terra · medium", 56.6, 57.1, 1618),
-                                        ("lineas", "Lines.tsx", "antigravity", "Hydrogen · medium", 113.7, 139.7, 11277)]},
+    "serie": {"pared": 253.5, "salida": 20009, "procesados": 1124852,
+              "pasos": [("claude", 0, 56.6), ("codex", 56.6, 57.1), ("antigravity", 113.7, 139.7)]},
+    "paralelo": {"pared": 147.8, "salida": 25371, "procesados": 1110632,
+                 "pasos": [("claude", 0, 65.7), ("codex", 0, 67.5), ("antigravity", 0, 147.8)]},
 }
+SERIE, PARALELO = "#8B949E", "#F5B800"
 
 
-def grafico_ola(modo):
-    """Linea de tiempo de una ola: misma escala (0 a 260 s) en serie y en paralelo para compararlas a simple vista."""
-    d = OLA[modo]
-    ancho, top, fila, maximo = 960, 112, 46, 260
-    x_nom, x0, w = 52, 292, 480
-    alto = top + len(d["pasos"]) * fila + 96
-    tokens = sum(p[6] for p in d["pasos"])
-    titulo = "En paralelo: los tres bots a la vez" if modo == "paralelo" else "En serie: un bot detrás de otro"
-    s = cabecera(ancho, alto, titulo, "Voybus: la skill ux-interaccion aplicada a tres pantallas, un bot por proveedor. "
-                 "Las 3 terminaron y pasan el typecheck.")
+def grafico_serie_vs_paralelo():
+    ancho, alto = 960, 560
+    x_nom, x0, w, maximo = 40, 210, 560, 260
+    s = cabecera(ancho, alto, "Serie contra paralelo: mismo trabajo, distinto tiempo",
+                 "Tres pantallas de una app real, un bot por proveedor. En los dos modos terminaron las 3 y pasan la verificación de tipos.")
+    # 1. linea de tiempo
+    s.append(f'<text x="{x_nom}" y="104" fill="{TENUE}" font-size="11" letter-spacing=".5">LÍNEA DE TIEMPO (MISMA ESCALA)</text>')
     for k in range(0, maximo + 1, 60):
         x = x0 + w * k / maximo
-        s.append(f'<line x1="{x:.0f}" y1="{top-8}" x2="{x:.0f}" y2="{top+len(d["pasos"])*fila}" stroke="{REJILLA}"/>'
-                 f'<text x="{x:.0f}" y="{top+len(d["pasos"])*fila+16}" fill="{TENUE}" font-size="11" text-anchor="middle">{k} s</text>')
-    for i, (pid, pantalla, prov, modelo, ini, dur, tok) in enumerate(d["pasos"]):
-        y = top + i * fila
+        s.append(f'<line x1="{x:.0f}" y1="116" x2="{x:.0f}" y2="228" stroke="{REJILLA}"/>'
+                 f'<text x="{x:.0f}" y="244" fill="{TENUE}" font-size="11" text-anchor="middle">{k} s</text>')
+    for i, modo in enumerate(("serie", "paralelo")):
+        d, y = OLA[modo], 122 + i * 56
+        s.append(f'<rect x="16" y="{y-6}" width="{ancho-32}" height="50" rx="8" fill="{PANEL}"/>')
+        s.append(f'<text x="{x_nom}" y="{y+16}" fill="{TEXTO}" font-size="14" font-weight="700">En {modo}</text>'
+                 f'<text x="{x_nom}" y="{y+33}" fill="{TENUE}" font-size="11.5">{"un bot detrás de otro" if modo == "serie" else "los tres a la vez"}</text>')
+        for j, (prov, ini, dur) in enumerate(d["pasos"]):
+            carril = y + 2 + (j * 13 if modo == "paralelo" else 12)
+            s.append(segmentos(x0 + w * ini / maximo, carril, w * dur / maximo, 1, COLOR[prov], alto=11 if modo == "paralelo" else 16,
+                               celdas=max(3, round(dur / 6))))
+        xf = x0 + w * d["pared"] / maximo
+        s.append(f'<line x1="{xf:.0f}" y1="{y-2}" x2="{xf:.0f}" y2="{y+42}" stroke="#F5B800" stroke-width="2" stroke-dasharray="4 3"/>'
+                 f'<text x="{xf+8:.0f}" y="{y+24}" fill="{TEXTO}" font-size="13" font-weight="800">{coma(d["pared"])} s</text>')
+    x = x_nom
+    for prov in ("claude", "codex", "antigravity"):
+        s.append(casco(x, 256, prov) + f'<text x="{x+18}" y="264" fill="{TENUE}" font-size="12">{NOMBRE[prov]}</text>')
+        x += 40 + len(NOMBRE[prov]) * 7
+    # 2. costo comparado
+    s.append(f'<text x="{x_nom}" y="300" fill="{TENUE}" font-size="11" letter-spacing=".5">COSTO</text>')
+    metricas = [("Tiempo total", "pared", lambda v: f"{coma(v)} s", "×1,7 más rápido"),
+                ("Tokens de salida", "salida", miles, "varía entre corridas"),
+                ("Tokens procesados", "procesados", miles, "≈ iguales")]
+    for i, (nombre, clave, fmt, nota) in enumerate(metricas):
+        y = 314 + i * 64
         if i % 2 == 0:
-            s.append(f'<rect x="16" y="{y-6}" width="{ancho-32}" height="{fila-6}" rx="8" fill="{PANEL}"/>')
-        s.append(casco(28, y + 6, prov))
-        s.append(f'<text x="{x_nom}" y="{y+12}" fill="{TEXTO}" font-size="13.5">{pantalla}</text>'
-                 f'<text x="{x_nom}" y="{y+29}" fill="{TENUE}" font-size="11.5">{NOMBRE[prov]} · {modelo}</text>')
-        xa, wb = x0 + w * ini / maximo, max(6, w * dur / maximo)
-        s.append(segmentos(xa, y + 4, wb, 1, COLOR[prov], alto=22, celdas=max(3, round(dur / 6))))
-        s.append(f'<text x="{xa+wb+8:.0f}" y="{y+20}" fill="{TEXTO}" font-size="12.5" font-weight="700">{coma(dur)} s'
-                 f'<tspan fill="{TENUE}" font-weight="400">  ·  {miles(tok)} tokens</tspan></text>')
-    xf = x0 + w * d["pared"] / maximo
-    s.append(f'<line x1="{xf:.0f}" y1="{top-14}" x2="{xf:.0f}" y2="{top+len(d["pasos"])*fila-4}" stroke="#F5B800" stroke-width="2" stroke-dasharray="4 3"/>')
-    pie_y = top + len(d["pasos"]) * fila + 44
-    s.append(f'<rect x="28" y="{pie_y-17}" width="250" height="26" rx="13" fill="#F5B800"/>'
-             f'<text x="153" y="{pie_y+1}" fill="#1B1B1F" font-size="14" font-weight="800" text-anchor="middle">'
-             f'Total: {coma(d["pared"])} s · {miles(tokens)} tokens</text>')
-    s.append(f'<text x="296" y="{pie_y}" fill="{TENUE}" font-size="11.5">1 corrida, 28-11-2026. Tokens de salida que informa '
-             f'cada CLI; varían entre corridas aunque el trabajo sea el mismo.</text>')
+            s.append(f'<rect x="16" y="{y-6}" width="{ancho-32}" height="58" rx="8" fill="{PANEL}"/>')
+        s.append(f'<text x="{x_nom}" y="{y+18}" fill="{TEXTO}" font-size="13.5">{nombre}</text>')
+        tope = max(OLA[m][clave] for m in OLA)
+        for j, (modo, color) in enumerate((("serie", SERIE), ("paralelo", PARALELO))):
+            v, yb = OLA[modo][clave], y + 4 + j * 22
+            ancho_b = w * v / tope
+            s.append(f'<text x="{x0-10}" y="{yb+13}" fill="{TENUE}" font-size="11.5" text-anchor="end">{modo}</text>'
+                     f'<rect x="{x0}" y="{yb}" width="{ancho_b:.1f}" height="16" rx="4" fill="{color}"/>'
+                     f'<text x="{x0+ancho_b+8:.1f}" y="{yb+13}" fill="{TEXTO}" font-size="12.5" font-weight="700">{fmt(v)}</text>')
+        s.append(f'<text x="{ancho-34}" y="{y+29}" fill="{PARALELO if i == 0 else TENUE}" font-size="12.5" font-weight="{800 if i == 0 else 400}" text-anchor="end">{nota}</text>')
+    s.append(f'<text x="{x_nom}" y="{alto-20}" fill="{TENUE}" font-size="11.5">1 corrida por modo, 28-11-2026, mismos modelos. '
+             f'Tokens que informa cada CLI. Procesados = entrada + caché + salida.</text>')
     s.append("</svg>")
     return "\n".join(s)
 
@@ -183,6 +196,5 @@ if __name__ == "__main__":
     aqui = Path(__file__).parent
     (aqui / "tokens-durableq.svg").write_text(grafico_tokens(), encoding="utf-8")
     (aqui / "cuota-numeric-range.svg").write_text(grafico_cuota(), encoding="utf-8")
-    for modo in OLA:
-        (aqui / f"ola-{modo}.svg").write_text(grafico_ola(modo), encoding="utf-8")
+    (aqui / "serie-vs-paralelo.svg").write_text(grafico_serie_vs_paralelo(), encoding="utf-8")
     print("ok")

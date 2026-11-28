@@ -90,25 +90,24 @@ agentes**: Claude, Codex, Antigravity o que decida él según la cuota. Si no ha
 paralelo cuando hay dos o más pasos que tocan archivos distintos.
 
 En paralelo, `ola.py` le da a cada bot su propia copia del repo (una rama `ola/...`), lo lanza con su modelo y su
-lista de archivos, y mide la ola completa. Lo probamos en un proyecto real (voybus, una app React Native): tres bots,
-uno por proveedor, aplicando una skill de diseño de interacción a tres pantallas, primero en serie y después en
-paralelo, con los mismos modelos.
+lista de archivos, y mide la ola completa. Lo probamos en una app real: tres bots, uno por proveedor, aplicando una
+skill de diseño de interacción a tres pantallas, primero en serie y después en paralelo, con los mismos modelos.
 
-<p align="center"><img src="docs/readme/graficos/ola-serie.svg" alt="En serie: Profile.tsx con Claude 56,6 s, luego Trip.tsx con Codex 57,1 s, luego Lines.tsx con Antigravity 139,7 s; total 253,5 s y 20.009 tokens" width="760"></p>
+<p align="center"><img src="docs/readme/graficos/serie-vs-paralelo.svg" alt="Serie contra paralelo con los mismos tres bots: en serie 253,5 s, en paralelo 147,8 s (1,7 veces más rápido); tokens de salida 20.009 contra 25.371; tokens procesados 1.124.852 contra 1.110.632" width="760"></p>
 
-<p align="center"><img src="docs/readme/graficos/ola-paralelo.svg" alt="En paralelo: los tres bots a la vez, Profile.tsx 65,7 s, Trip.tsx 67,5 s, Lines.tsx 147,8 s; total 147,8 s y 25.371 tokens" width="760"></p>
-
-En paralelo la ola terminó **1,7 veces más rápido** (148 s contra 254 s), con el mismo resultado: en los dos modos
-cada bot cambió solo su pantalla y el proyecto pasó su verificación de tipos. **Los tokens no bajan**: es el mismo
-trabajo, y la diferencia entre 25 mil y 20 mil es variación entre corridas. El paralelo ahorra tiempo, no tokens. Es
-una sola corrida por modo.
+- **Tiempo:** en paralelo la ola terminó **1,7 veces más rápido** (148 s contra 254 s), con el mismo resultado: en los
+  dos modos cada bot cambió solo su archivo y el proyecto pasó su verificación de tipos.
+- **Tokens:** el costo es prácticamente el mismo. Los tokens procesados (entrada, caché y salida) dieron 1,12 y 1,11
+  millones; los de salida variaron entre corridas (20 mil contra 25 mil), no por el modo. **El paralelo ahorra tiempo,
+  no tokens.**
+- Es una sola corrida por modo. Los datos están en `bench/olas/resultados/`.
 
 ```bash
 python core/foreman/ola.py plan.json --modo paralelo --proveedores claude,codex,antigravity
 python core/foreman/ola.py plan.json --modo serie                 # la misma ola, para comparar
 ```
 
-El formato del plan está al inicio de `core/foreman/ola.py`; `bench/olas/voybus-ux.json` es el de la prueba. La
+El formato del plan está al inicio de `core/foreman/ola.py` y hay un ejemplo en `bench/olas/ejemplo.json`. La
 medición queda en `.orquestar/medicion/` y las ramas no se integran solas: las revisas y las integras tú.
 
 ## Qué hay en el repo
