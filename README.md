@@ -103,6 +103,8 @@ El núcleo es Python sin dependencias externas.
 
 ## Instalación y uso
 
+<p align="center"><img src="docs/readme/instalar.gif" alt="Una grua baja una caja rotulada FOREMAN; la caja se abre y los tres obreros salen a trabajar en sus bloques de codigo" width="480"></p>
+
 Necesitas Python 3.11 o más (el núcleo no tiene dependencias) y al menos una de estas CLI con su suscripción:
 `claude` (Claude Code), `codex` (Codex) o `agy` (Antigravity).
 
@@ -114,6 +116,8 @@ python core/foreman/cuota.py --tabla    # cuánta cuota le queda a cada suscripc
 ```
 
 ### Qué funciona en cada agente
+
+<p align="center"><img src="docs/readme/agentes.gif" alt="La misma hoja AGENTS.MD llega a tres puestos: Claude Code, Codex y Antigravity, y los tres obreros construyen su bloque de codigo" width="480"></p>
 
 | | Claude Code | Codex | Antigravity | Otro agente con terminal |
 |---|:-:|:-:|:-:|:-:|
@@ -177,6 +181,8 @@ python core/foreman/traspaso.py validar traspaso.md          # valida un traspas
 
 ## Elegir el modelo a mano
 
+<p align="center"><img src="docs/readme/elegir-modelo.gif" alt="Un obrero elige el casco SONNET en un estante con cascos SOL, TERRA, NEON y SONNET, se lo pone y martilla su bloque de codigo" width="480"></p>
+
 El enrutador elige solo, pero puedes fijar qué modelo planea, programa o hace scout, con cualquier modelo que
 ofrezcan tus CLI:
 
@@ -193,12 +199,15 @@ otro por su cuenta; si a ese proveedor le queda poca cuota, lo usa igual y avisa
 
 ## Créditos
 
+<p align="center"><img src="docs/readme/creditos.gif" alt="Los tres obreros terminan una pared de bloques de codigo y levantan un cartel GRACIAS" width="480"></p>
+
 - [ponytail](https://github.com/DietrichGebert/ponytail): el modo de cambio mínimo con que se programó.
 - [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills): base de las reglas del builder.
 - [graphify](https://graphify.com): el mapa del repo que usan los scouts.
 - [logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) (MIT): proceso y herramientas con que se diseñó el logo.
 - [pixelfx](https://github.com/patch-gg/pixelfx) (MIT): el motor de las animaciones. Las escenas de la obra son
-  propias (`docs/readme/fuente/`); la medalla de "TESTS OK" es un efecto de su biblioteca con otro texto.
+  propias (`docs/readme/fuente/`) y las hicieron Claude, Codex y Antigravity repartiéndose las escenas; la medalla
+  de "TESTS OK" es un efecto de su biblioteca con otro texto.
 - [more-itertools](https://github.com/more-itertools/more-itertools) (MIT): las tareas de `bench/tareas/` usan
   su código y sus pruebas.
 
