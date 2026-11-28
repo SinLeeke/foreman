@@ -1,0 +1,48 @@
+{
+  "name": "foreman",
+  "version": "0.1.0",
+  "description": "Orquesta Claude Code, Codex y Antigravity gastando menos cuota: turnos calibrados, traspasos compactos y medicion.",
+  "engines": {
+    "claude-code": ">=2.1.332"
+  },
+  "userConfig": {
+    "limite_scout": {
+      "type": "number",
+      "title": "Turnos del scout",
+      "description": "Llamadas a herramientas antes del aviso de limite (recalibrar con el percentil 75 de tus registros).",
+      "default": 15,
+      "min": 1,
+      "max": 200
+    },
+    "limite_builder": {
+      "type": "number",
+      "title": "Turnos del builder",
+      "description": "Llamadas a herramientas antes del aviso de limite.",
+      "default": 30,
+      "min": 1,
+      "max": 200
+    },
+    "limite_arquitecto": {
+      "type": "number",
+      "title": "Turnos del arquitecto",
+      "description": "Llamadas a herramientas antes del aviso de limite.",
+      "default": 10,
+      "min": 1,
+      "max": 200
+    },
+    "extension": {
+      "type": "number",
+      "title": "Extension unica",
+      "description": "Fraccion del limite que se concede una sola vez al alcanzarlo (0 = sin extension).",
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    },
+    "proveedores": {
+      "type": "string",
+      "title": "Proveedores habilitados",
+      "description": "Separados por coma: claude, codex, antigravity. Deja fuera los que no tengas pagados.",
+      "default": "claude,codex,antigravity"
+    }
+  }
+}
