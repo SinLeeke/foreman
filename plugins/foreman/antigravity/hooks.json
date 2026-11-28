@@ -1,0 +1,42 @@
+{
+  "foreman-turnos": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"../../../core/foreman/hook_antigravity.py\" turnos pre",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"../../../core/foreman/hook_antigravity.py\" turnos post",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "foreman-guarda": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"../../../core/foreman/hook_antigravity.py\" guarda",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
