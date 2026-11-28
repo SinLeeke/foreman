@@ -1,0 +1,39 @@
+{
+  "descripcion": "Voybus: aplicar la skill ux-interaccion a tres pantallas, un bot por proveedor. Misma ola en serie y en paralelo.",
+  "compartir": [
+    "node_modules",
+    "front/node_modules"
+  ],
+  "pasos": [
+    {
+      "id": "perfil",
+      "rol": "builder",
+      "archivos": [
+        "front/src/Profile.tsx"
+      ],
+      "modelo": "claude:sonnet:medium",
+      "verificar": "npm --prefix front run typecheck",
+      "encargo": "ROL: builder. Aplica la skill ux-interaccion (esta entre tus skills; si no la ves, leela en ~/.agents/skills/ux-interaccion/SKILL.md) a la pantalla front/src/Profile.tsx de esta app React Native (Expo). Sigue su flujo: 1) lista los momentos de interaccion de la pantalla; 2) aplica entre 3 y 6 conceptos que de verdad correspondan (feedback inmediato al tocar, estados de carga, objetivos tactiles de 44 px, foco y accesibilidad, transiciones); 3) revisa con su checklist. Usa los componentes y el tema que ya existen (front/src/ui.tsx y front/src/theme.tsx) sin modificarlos. No cambies la logica de negocio ni las llamadas a la API, no agregues dependencias y edita solo tu archivo. Al final responde con una tabla corta: momento, concepto aplicado, antes, ahora."
+    },
+    {
+      "id": "viaje",
+      "rol": "builder",
+      "archivos": [
+        "front/src/Trip.tsx"
+      ],
+      "modelo": "codex:gpt-6.1-terra:medium",
+      "verificar": "npm --prefix front run typecheck",
+      "encargo": "ROL: builder. Aplica la skill ux-interaccion (esta entre tus skills; si no la ves, leela en ~/.agents/skills/ux-interaccion/SKILL.md) a la pantalla front/src/Trip.tsx de esta app React Native (Expo). Sigue su flujo: 1) lista los momentos de interaccion de la pantalla; 2) aplica entre 3 y 6 conceptos que de verdad correspondan (feedback inmediato al tocar, estados de carga, objetivos tactiles de 44 px, foco y accesibilidad, transiciones); 3) revisa con su checklist. Usa los componentes y el tema que ya existen (front/src/ui.tsx y front/src/theme.tsx) sin modificarlos. No cambies la logica de negocio ni las llamadas a la API, no agregues dependencias y edita solo tu archivo. Al final responde con una tabla corta: momento, concepto aplicado, antes, ahora."
+    },
+    {
+      "id": "lineas",
+      "rol": "builder",
+      "archivos": [
+        "front/src/Lines.tsx"
+      ],
+      "modelo": "antigravity:gemini-4-hydrogen-medium",
+      "verificar": "npm --prefix front run typecheck",
+      "encargo": "ROL: builder. Aplica la skill ux-interaccion (esta entre tus skills; si no la ves, leela en ~/.agents/skills/ux-interaccion/SKILL.md) a la pantalla front/src/Lines.tsx de esta app React Native (Expo). Sigue su flujo: 1) lista los momentos de interaccion de la pantalla; 2) aplica entre 3 y 6 conceptos que de verdad correspondan (feedback inmediato al tocar, estados de carga, objetivos tactiles de 44 px, foco y accesibilidad, transiciones); 3) revisa con su checklist. Usa los componentes y el tema que ya existen (front/src/ui.tsx y front/src/theme.tsx) sin modificarlos. No cambies la logica de negocio ni las llamadas a la API, no agregues dependencias y edita solo tu archivo. Al final responde con una tabla corta: momento, concepto aplicado, antes, ahora."
+    }
+  ]
+}
