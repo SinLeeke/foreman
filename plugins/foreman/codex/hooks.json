@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B \"RUTA_ABSOLUTA_FOREMAN/core/foreman/hook_codex.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B \"RUTA_ABSOLUTA_FOREMAN/core/foreman/hook_codex.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
