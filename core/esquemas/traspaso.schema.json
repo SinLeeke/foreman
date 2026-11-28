@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "traspaso",
+  "description": "Traspaso entre agentes: 6 campos fijos, una linea por elemento, sin texto libre. El archivo .md no puede pasar de 25 lineas no vacias.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["hecho", "pendiente", "decisiones", "descartado", "dudas", "evidencia"],
+  "properties": {
+    "hecho": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 200}},
+    "pendiente": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 200}},
+    "decisiones": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 200}},
+    "descartado": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 200}},
+    "dudas": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 200}},
+    "evidencia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["comando", "resultado", "diff"],
+      "properties": {
+        "comando": {"type": "string", "minLength": 1, "maxLength": 200, "description": "el comando de verificacion del paso, uno solo"},
+        "resultado": {"type": "string", "minLength": 1, "maxLength": 200, "description": "la salida resumida en una linea"},
+        "diff": {"type": "string", "pattern": "^\\+\\d+ -\\d+$", "description": "lineas agregadas y quitadas, ej. +12 -3 (git diff --shortstat)"}
+      }
+    }
+  }
+}
