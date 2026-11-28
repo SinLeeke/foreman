@@ -16,8 +16,8 @@ archivos. Al terminar NO integra nada: deja las ramas para que el jefe revise y 
 Mide por paso: tokens (entrada, cache, salida, razonamiento), duracion y codigo de salida; por ola: tiempo de pared,
 suma de duraciones y cuota gastada por proveedor (5 h y semana, lectura antes y despues). Escribe
 .orquestar/medicion/ola-<id>.json. Con la misma ola en --modo serie se compara costo y tiempo de las dos formas.
-Guarda de archivos: Antigravity la recibe en cada copia (.agents/hooks.json); Codex solo si el usuario registro los
-hooks (plugins/foreman/codex/README.md); los bots de Claude lanzados con `claude -p` corren sin guarda por ahora.
+Guarda de archivos: Antigravity la recibe en cada copia (.agents/hooks.json); los bots de Claude cargan el plugin de
+foreman (--plugin-dir); Codex solo si el usuario registro y confio en los hooks (plugins/foreman/codex/README.md).
 """
 import argparse
 import json
@@ -88,6 +88,7 @@ def comando(a, wt, texto, verificar=None):
     if prov == "claude":
         # Claude sin sandbox: solo lectura, edicion y el comando exacto de verificacion; nada mas de la terminal.
         cmd = ["claude", "-p", "--output-format", "json", "--model", modelo, "--permission-mode", "acceptEdits",
+               "--plugin-dir", str(RAIZ_FOREMAN / "plugins" / "foreman"),  # hooks de turnos y guarda
                "--allowedTools", "Read", "Glob", "Grep", *([f"Bash({verificar})"] if verificar else [])]
         return cmd + (["--effort", esfuerzo] if esfuerzo else []) + ["--", texto], None
     if prov == "codex":
