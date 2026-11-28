@@ -82,12 +82,42 @@ hemos medido aún si foreman, en conjunto, ahorra tokens o cuota.** Son pocas co
 lecturas de cuota son aproximadas. El banco está para medir eso; cuando haya resultados se publicarán aquí con su
 método.
 
+## Serie o paralelo
+
+Al empezar a programar se decide el modo. Si no lo dices, el agente jefe te pregunta: **en serie** (un paso detrás
+de otro) o **en paralelo** (varios bots a la vez, cada uno con sus propios archivos), y en ese caso **con qué
+agentes**: Claude, Codex, Antigravity o que decida él según la cuota. Si no hay a quién preguntar, decide solo:
+paralelo cuando hay dos o más pasos que tocan archivos distintos.
+
+En paralelo, `ola.py` le da a cada bot su propia copia del repo (una rama `ola/...`), lo lanza con su modelo y su
+lista de archivos, y mide la ola completa. Lo probamos en un proyecto real (voybus, una app React Native): tres bots,
+uno por proveedor, aplicando una skill de diseño de interacción a tres pantallas, primero en serie y después en
+paralelo, con los mismos modelos.
+
+<p align="center"><img src="docs/readme/graficos/ola-serie.svg" alt="En serie: Profile.tsx con Claude 56,6 s, luego Trip.tsx con Codex 57,1 s, luego Lines.tsx con Antigravity 139,7 s; total 253,5 s y 20.009 tokens" width="760"></p>
+
+<p align="center"><img src="docs/readme/graficos/ola-paralelo.svg" alt="En paralelo: los tres bots a la vez, Profile.tsx 65,7 s, Trip.tsx 67,5 s, Lines.tsx 147,8 s; total 147,8 s y 25.371 tokens" width="760"></p>
+
+En paralelo la ola terminó **1,7 veces más rápido** (148 s contra 254 s), con el mismo resultado: en los dos modos
+cada bot cambió solo su pantalla y el proyecto pasó su verificación de tipos. **Los tokens no bajan**: es el mismo
+trabajo, y la diferencia entre 25 mil y 20 mil es variación entre corridas. El paralelo ahorra tiempo, no tokens. Es
+una sola corrida por modo.
+
+```bash
+python core/foreman/ola.py plan.json --modo paralelo --proveedores claude,codex,antigravity
+python core/foreman/ola.py plan.json --modo serie                 # la misma ola, para comparar
+```
+
+El formato del plan está al inicio de `core/foreman/ola.py`; `bench/olas/voybus-ux.json` es el de la prueba. La
+medición queda en `.orquestar/medicion/` y las ramas no se integran solas: las revisas y las integras tú.
+
 ## Qué hay en el repo
 
 | Pieza | Qué hace |
 |---|---|
 | `core/foreman/cuota.py` | Lee el porcentaje de cuota que queda en la ventana de 5 h y en la semanal de Claude, Codex y Antigravity. |
 | `core/foreman/enrutar.py` | Elige proveedor y modelo para un rol según la dificultad y la cuota; descarta a quien tenga poca cuota o no tenga la CLI. Respeta el modelo que elijas a mano. |
+| `core/foreman/ola.py` | Lanza una ola de pasos en paralelo o en serie, cada bot en su copia del repo, y mide tokens, tiempo y cuota. |
 | `core/foreman/modelos.py` | Lista los modelos que ofrece cada CLI (Claude, Codex y Antigravity) y valida una elección manual. |
 | `core/foreman/turnos.py` | Hook de Claude Code: cuenta los turnos de cada subagente, avisa al 60/80/100 % y corta al pasarse. |
 | `core/foreman/guarda.py` | Hook de Claude Code: un subagente solo edita los archivos asignados a su paso. |
@@ -177,6 +207,7 @@ python core/foreman/cuota.py --tabla                         # cuota de cada sus
 python core/foreman/enrutar.py builder --dificultad media    # a quién le toca un builder de dificultad media
 python core/foreman/modelos.py                               # modelos que ofrece cada CLI
 python core/foreman/traspaso.py validar traspaso.md          # valida un traspaso antes de pasarlo
+python core/foreman/ola.py plan.json --modo paralelo           # lanza una ola de bots en paralelo y la mide
 ```
 
 ## Elegir el modelo a mano

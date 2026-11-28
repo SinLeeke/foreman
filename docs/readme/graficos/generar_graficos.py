@@ -129,8 +129,60 @@ def grafico_cuota():
     return "\n".join(s)
 
 
+# Ola real en voybus (28-11-2026): la skill ux-interaccion aplicada a tres pantallas, un bot por proveedor.
+# Fuente: <voybus>/.orquestar/medicion/ola-20261128-003244.json (paralelo) y ola-20261128-003525.json (serie).
+# paso, pantalla, proveedor, modelo, inicio s, duracion s, tokens de salida. Las 6 corridas: solo su archivo, typecheck OK.
+OLA = {
+    "paralelo": {"pared": 147.8, "pasos": [("perfil", "Profile.tsx", "claude", "Sonnet · medium", 0, 65.7, 8342),
+                                           ("viaje", "Trip.tsx", "codex", "Terra · medium", 0, 67.5, 1392),
+                                           ("lineas", "Lines.tsx", "antigravity", "Hydrogen · medium", 0, 147.8, 15637)]},
+    "serie": {"pared": 253.5, "pasos": [("perfil", "Profile.tsx", "claude", "Sonnet · medium", 0, 56.6, 7114),
+                                        ("viaje", "Trip.tsx", "codex", "Terra · medium", 56.6, 57.1, 1618),
+                                        ("lineas", "Lines.tsx", "antigravity", "Hydrogen · medium", 113.7, 139.7, 11277)]},
+}
+
+
+def grafico_ola(modo):
+    """Linea de tiempo de una ola: misma escala (0 a 260 s) en serie y en paralelo para compararlas a simple vista."""
+    d = OLA[modo]
+    ancho, top, fila, maximo = 960, 112, 46, 260
+    x_nom, x0, w = 52, 292, 480
+    alto = top + len(d["pasos"]) * fila + 96
+    tokens = sum(p[6] for p in d["pasos"])
+    titulo = "En paralelo: los tres bots a la vez" if modo == "paralelo" else "En serie: un bot detrás de otro"
+    s = cabecera(ancho, alto, titulo, "Voybus: la skill ux-interaccion aplicada a tres pantallas, un bot por proveedor. "
+                 "Las 3 terminaron y pasan el typecheck.")
+    for k in range(0, maximo + 1, 60):
+        x = x0 + w * k / maximo
+        s.append(f'<line x1="{x:.0f}" y1="{top-8}" x2="{x:.0f}" y2="{top+len(d["pasos"])*fila}" stroke="{REJILLA}"/>'
+                 f'<text x="{x:.0f}" y="{top+len(d["pasos"])*fila+16}" fill="{TENUE}" font-size="11" text-anchor="middle">{k} s</text>')
+    for i, (pid, pantalla, prov, modelo, ini, dur, tok) in enumerate(d["pasos"]):
+        y = top + i * fila
+        if i % 2 == 0:
+            s.append(f'<rect x="16" y="{y-6}" width="{ancho-32}" height="{fila-6}" rx="8" fill="{PANEL}"/>')
+        s.append(casco(28, y + 6, prov))
+        s.append(f'<text x="{x_nom}" y="{y+12}" fill="{TEXTO}" font-size="13.5">{pantalla}</text>'
+                 f'<text x="{x_nom}" y="{y+29}" fill="{TENUE}" font-size="11.5">{NOMBRE[prov]} · {modelo}</text>')
+        xa, wb = x0 + w * ini / maximo, max(6, w * dur / maximo)
+        s.append(segmentos(xa, y + 4, wb, 1, COLOR[prov], alto=22, celdas=max(3, round(dur / 6))))
+        s.append(f'<text x="{xa+wb+8:.0f}" y="{y+20}" fill="{TEXTO}" font-size="12.5" font-weight="700">{coma(dur)} s'
+                 f'<tspan fill="{TENUE}" font-weight="400">  ·  {miles(tok)} tokens</tspan></text>')
+    xf = x0 + w * d["pared"] / maximo
+    s.append(f'<line x1="{xf:.0f}" y1="{top-14}" x2="{xf:.0f}" y2="{top+len(d["pasos"])*fila-4}" stroke="#F5B800" stroke-width="2" stroke-dasharray="4 3"/>')
+    pie_y = top + len(d["pasos"]) * fila + 44
+    s.append(f'<rect x="28" y="{pie_y-17}" width="250" height="26" rx="13" fill="#F5B800"/>'
+             f'<text x="153" y="{pie_y+1}" fill="#1B1B1F" font-size="14" font-weight="800" text-anchor="middle">'
+             f'Total: {coma(d["pared"])} s · {miles(tokens)} tokens</text>')
+    s.append(f'<text x="296" y="{pie_y}" fill="{TENUE}" font-size="11.5">1 corrida, 28-11-2026. Tokens de salida que informa '
+             f'cada CLI; varían entre corridas aunque el trabajo sea el mismo.</text>')
+    s.append("</svg>")
+    return "\n".join(s)
+
+
 if __name__ == "__main__":
     aqui = Path(__file__).parent
     (aqui / "tokens-durableq.svg").write_text(grafico_tokens(), encoding="utf-8")
     (aqui / "cuota-numeric-range.svg").write_text(grafico_cuota(), encoding="utf-8")
+    for modo in OLA:
+        (aqui / f"ola-{modo}.svg").write_text(grafico_ola(modo), encoding="utf-8")
     print("ok")
