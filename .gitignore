@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# Datos locales de las corridas del banco (IDs de sesion, metricas propias)
+bench/resultados/
+
+# Copia de referencia de la skill vigente; no es parte del plugin
+skill-actual/
+
+# Repositorios clonados para armar tareas del banco
+bench/repos/
+
+# Lo regenera calibrate.py; trae rutas locales en las trazas
+bench/complejo_sqlite/calibration.json
+
+.orquestar/tareas/
+.orquestar/logs/
+
+# Borradores de diseno (conceptos de logo y animaciones de prueba); en el repo va solo lo que usa el README
+docs/logo/conceptos*/
+docs/readme/propuestas/
