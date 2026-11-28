@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "sha256": {
+    "contract": {
+      "scaffold/README.md": "52db9135ebf3a8e5708e648d68ab611340dbed00188613a674377b6df7035426"
+    },
+    "base": {
+      "scaffold/durableq/__init__.py": "f6e16717b87a34b59087e489e92152c0c07549d23fb16e17d57825cc1fb7c17b",
+      "scaffold/durableq/cli.py": "10339e17a40c6dcdb8de569f75cbd3fb836b44a7ef990bf679a05b78df2d500f",
+      "scaffold/durableq/errors.py": "596ae88c2b3be25403858cf43626db290844f107f4afa6ea551152ce208c2257",
+      "scaffold/durableq/models.py": "e2b389db06ee715fce74e41e4b9513f1afbd127f55a052d8aeadd171b45ebbaa",
+      "scaffold/durableq/queue.py": "420b8bc9614b21608eda55c0d26edf99218f55e50f076c13e6ccb0a251f3fc07",
+      "scaffold/durableq/store.py": "e6555c94684dde3da73f11a1077226e929ccc63a185935e0eec22be7c9226e8d",
+      "scaffold/durableq/worker.py": "4e186a4901c6599bfee9e732d4eaeacf2c90f909098d9641ca6b640d94c176ab"
+    },
+    "reference": {
+      "reference/durableq/__init__.py": "ed294ae3e5ad7016bc206dc579d18c5ae3edfa1e45d12673c3726df5c0865083",
+      "reference/durableq/cli.py": "5997c980f6774134009f0eb2a01ac2297845431d2689af5f7ce8928a8d49b7aa",
+      "reference/durableq/errors.py": "d0a0269b145ee4b3d532cb882695ef626bf316ebd7242de331969b7acb142299",
+      "reference/durableq/models.py": "5a65eb68e49209c7d63287d123f0e4cbe3d99b5387e3edfb8fcbfbaeeca4e8f9",
+      "reference/durableq/queue.py": "9c17014dd6f9db2b64a2c0cd195a7286c7d06bdb15ed81f915a9872d356d86e1",
+      "reference/durableq/store.py": "d618ac06fe632835265c182dc96b90988421ff7473865ce34838663e481d4ac8",
+      "reference/durableq/worker.py": "ab409b87bd94d74aa5fd9323cc91d303202b9ea5f2d091a4618e58d36531f479"
+    },
+    "public": {
+      "scaffold/tests/test_public.py": "05a34318cf160dfcb3582a768cb51db6a398efcea78d69a9fb272e7e385edd5f"
+    },
+    "hidden": {
+      "hidden_tests/legacy-v1.b64": "c08ce5c0935480d57a7a7a60a93a21581d37848445039d86134a0a07187dd844",
+      "hidden_tests/test_contract.py": "d948ac375067e42871df96252c01919fb5dfef2b995edc97102f9e4a2e96a6dd"
+    }
+  },
+  "test_ids": {
+    "public": [
+      "test_public.PublicCompatibility.test_cli_json_round_trip",
+      "test_public.PublicCompatibility.test_empty_and_missing",
+      "test_public.PublicCompatibility.test_enqueue_preserves_payload_and_snapshot",
+      "test_public.PublicCompatibility.test_fifo_claim_and_ack_after_reopen",
+      "test_public.PublicCompatibility.test_nack_with_explicit_delay",
+      "test_public.PublicCompatibility.test_worker_handles_one_payload"
+    ],
+    "hidden": [
+      "test_contract.Contract.test_ack_rejected_at_exact_expiration",
+      "test_contract.Contract.test_backoff_caps_at_64",
+      "test_contract.Contract.test_cancel_missing_and_done",
+      "test_contract.Contract.test_cancel_ready_is_idempotent",
+      "test_contract.Contract.test_cancel_running_fences_all_actions",
+      "test_contract.Contract.test_cancelled_key_cannot_be_reused",
+      "test_contract.Contract.test_claim_default_lease_and_attempt_fields",
+      "test_contract.Contract.test_claim_exclusive_across_processes",
+      "test_contract.Contract.test_claim_overflow_rolls_back_reaping",
+      "test_contract.Contract.test_cli_domain_errors_are_json_and_do_not_mutate",
+      "test_contract.Contract.test_cli_extended_json_and_cross_process_fencing",
+      "test_contract.Contract.test_clock_only_used_when_required",
+      "test_contract.Contract.test_concurrent_conflicting_payload_has_one_winner",
+      "test_contract.Contract.test_concurrent_migration_recovers_running_once",
+      "test_contract.Contract.test_concurrent_same_key_is_one_insert_even_on_first_open",
+      "test_contract.Contract.test_conflicting_payload_keeps_original",
+      "test_contract.Contract.test_dead_key_cannot_be_reused",
+      "test_contract.Contract.test_default_nack_backoff",
+      "test_contract.Contract.test_delay_and_claim_order",
+      "test_contract.Contract.test_distinct_processes_claim_distinct_jobs",
+      "test_contract.Contract.test_done_key_survives_reopen",
+      "test_contract.Contract.test_expiration_is_inclusive_on_claim",
+      "test_contract.Contract.test_expired_job_joins_order_at_its_deadline",
+      "test_contract.Contract.test_extend_never_shortens_and_preserves_token",
+      "test_contract.Contract.test_extend_rejected_at_exact_expiration",
+      "test_contract.Contract.test_key_equivalence_survives_reopen_and_ignores_new_options",
+      "test_contract.Contract.test_keys_literal_and_case_sensitive",
+      "test_contract.Contract.test_last_expiration_is_dead_even_if_claim_returns_none",
+      "test_contract.Contract.test_last_nack_is_dead_and_clears_lease",
+      "test_contract.Contract.test_migration_preserves_done_ready_running_and_sequence",
+      "test_contract.Contract.test_nack_and_extend_overflow_preserve_active_lease",
+      "test_contract.Contract.test_nack_rejected_at_exact_expiration",
+      "test_contract.Contract.test_omitted_keys_always_create_jobs",
+      "test_contract.Contract.test_payload_json_types_affect_idempotency",
+      "test_contract.Contract.test_scalar_limits_and_invalid_types",
+      "test_contract.Contract.test_stale_ack_after_reclaim",
+      "test_contract.Contract.test_stale_extend_after_reclaim",
+      "test_contract.Contract.test_stale_nack_after_reclaim",
+      "test_contract.Contract.test_tokens_do_not_authorize_other_jobs",
+      "test_contract.Contract.test_validation_precedes_duplicate_resolution",
+      "test_contract.Contract.test_validation_rejects_non_json_without_inserting",
+      "test_contract.Contract.test_worker_callback_can_reopen_and_cancel_running_job",
+      "test_contract.Contract.test_worker_handles_failure_using_default_backoff",
+      "test_contract.Contract.test_worker_propagates_base_exceptions"
+    ]
+  }
+}

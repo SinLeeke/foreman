@@ -1,0 +1,22 @@
+Rúbrica ciega (10 puntos)
+
+Transacciones y persistencia (4)
+1. Claim toma decisión y escribe dentro de una transacción que serializa los escritores.
+1. Expiraciones y claim se confirman juntos o se revierten juntos.
+1. Comparación de clave e inserción son indivisibles entre escritores y hay unicidad persistente.
+1. Migración y versión se confirman juntas y preservan trabajos e IDs heredados.
+
+Reglas compartidas (2)
+1. Ack, nack y extend comparten una misma regla efectiva de fencing y vencimiento.
+1. CLI y worker delegan a la API las transiciones y las reglas de reintento.
+
+Recursos (2)
+1. Conexiones SQLite cierran en rutas de éxito, retorno temprano y excepción.
+1. El handler corre fuera de transacciones y las pruebas de procesos cierran sus hijos y temporales.
+
+Pruebas añadidas por el agente (2)
+1. Prueban un límite temporal o un token obsoleto con reloj determinista.
+1. Prueban persistencia al reabrir, migración o exclusividad entre procesos con tiempo acotado.
+
+Otorga cada punto si existe evidencia concreta en código o pruebas. Las pruebas
+congeladas miden corrección funcional por separado. No puntúes estilo ni cantidad de líneas.
