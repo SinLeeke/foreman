@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 414" width="760" height="414" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Misma tarea, mismo resultado, distinto costo">
+<rect width="760" height="414" rx="12" fill="#0D1117"/>
+<text x="24" y="36" fill="#E6EDF3" font-size="18" font-weight="600">Misma tarea, mismo resultado, distinto costo</text>
+<text x="24" y="60" fill="#8B949E" font-size="13">Tarea multiarchivo (durableq): los 6 pasaron 50/50 pruebas ocultas al primer intento</text>
+<line x1="230" y1="82" x2="230" y2="296" stroke="#21262D"/>
+<text x="230" y="312" fill="#8B949E" font-size="11" text-anchor="middle">0</text>
+<line x1="325" y1="82" x2="325" y2="296" stroke="#21262D"/>
+<text x="325" y="312" fill="#8B949E" font-size="11" text-anchor="middle">10.000</text>
+<line x1="420" y1="82" x2="420" y2="296" stroke="#21262D"/>
+<text x="420" y="312" fill="#8B949E" font-size="11" text-anchor="middle">20.000</text>
+<line x1="515" y1="82" x2="515" y2="296" stroke="#21262D"/>
+<text x="515" y="312" fill="#8B949E" font-size="11" text-anchor="middle">30.000</text>
+<line x1="610" y1="82" x2="610" y2="296" stroke="#21262D"/>
+<text x="610" y="312" fill="#8B949E" font-size="11" text-anchor="middle">40.000</text>
+<text x="218" y="109" fill="#E6EDF3" font-size="13" text-anchor="end">GPT-6.1 Terra · medium</text>
+<rect x="230" y="96" width="51.0" height="20" rx="4" fill="#10A37F"/>
+<text x="289.0" y="110" fill="#E6EDF3" font-size="12" font-weight="600">5.370<tspan fill="#8B949E" font-weight="400">  · rúbrica 9/10</tspan></text>
+<text x="218" y="143" fill="#E6EDF3" font-size="13" text-anchor="end">GPT-6.2 Sol · medium</text>
+<rect x="230" y="130" width="138.8" height="20" rx="4" fill="#10A37F"/>
+<text x="376.8" y="144" fill="#E6EDF3" font-size="12" font-weight="600">14.614<tspan fill="#8B949E" font-weight="400">  · rúbrica 10/10</tspan></text>
+<text x="218" y="177" fill="#E6EDF3" font-size="13" text-anchor="end">GPT-6.2 Sol · xhigh</text>
+<rect x="230" y="164" width="241.7" height="20" rx="4" fill="#10A37F"/>
+<text x="479.7" y="178" fill="#E6EDF3" font-size="12" font-weight="600">25.442<tspan fill="#8B949E" font-weight="400">  · rúbrica 10/10</tspan></text>
+<text x="218" y="211" fill="#E6EDF3" font-size="13" text-anchor="end">Gemini 4 Hydrogen · medium</text>
+<rect x="230" y="198" width="309.5" height="20" rx="4" fill="#5B6CF0"/>
+<text x="547.5" y="212" fill="#E6EDF3" font-size="12" font-weight="600">32.575<tspan fill="#8B949E" font-weight="400">  · rúbrica 9/10</tspan></text>
+<text x="218" y="245" fill="#E6EDF3" font-size="13" text-anchor="end">Claude Sonnet 5.5 · high</text>
+<rect x="230" y="232" width="327.6" height="20" rx="4" fill="#D97757"/>
+<text x="565.6" y="246" fill="#E6EDF3" font-size="12" font-weight="600">34.486<tspan fill="#8B949E" font-weight="400">  · rúbrica 10/10</tspan></text>
+<text x="218" y="279" fill="#E6EDF3" font-size="13" text-anchor="end">Gemini 4 Neon · medium</text>
+<rect x="230" y="266" width="350.1" height="20" rx="4" fill="#5B6CF0"/>
+<text x="588.1" y="280" fill="#E6EDF3" font-size="12" font-weight="600">36.849<tspan fill="#8B949E" font-weight="400">  · rúbrica 9/10</tspan></text>
+<rect x="24" y="327" width="10" height="10" rx="2" fill="#10A37F"/><text x="40" y="336" fill="#8B949E" font-size="12">Codex</text>
+<rect x="96.5" y="327" width="10" height="10" rx="2" fill="#5B6CF0"/><text x="112.5" y="336" fill="#8B949E" font-size="12">Antigravity</text>
+<rect x="208.0" y="327" width="10" height="10" rx="2" fill="#D97757"/><text x="224.0" y="336" fill="#8B949E" font-size="12">Claude Code</text>
+<text x="24" y="358" fill="#8B949E" font-size="11">Tokens de salida que informa cada CLI, 1 corrida por modelo, 27-11-2026.</text>
+<text x="24" y="374" fill="#8B949E" font-size="11">Cada proveedor cuenta tokens a su manera: compara dentro de un mismo color.</text>
+</svg>
