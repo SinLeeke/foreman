@@ -1,0 +1,37 @@
+{
+  "descripcion": "Ejemplo de ola: tres pasos independientes, un archivo por bot. Lanzala con ola.py --modo paralelo o --modo serie.",
+  "compartir": [
+    "node_modules"
+  ],
+  "pasos": [
+    {
+      "id": "perfil",
+      "rol": "builder",
+      "archivos": [
+        "src/Perfil.tsx"
+      ],
+      "modelo": "claude:sonnet:medium",
+      "verificar": "npm run typecheck",
+      "encargo": "Mejora el feedback y los estados de carga de la pantalla de perfil. Edita solo tu archivo."
+    },
+    {
+      "id": "viaje",
+      "rol": "builder",
+      "archivos": [
+        "src/Viaje.tsx"
+      ],
+      "modelo": "codex:gpt-6.1-terra:medium",
+      "verificar": "npm run typecheck",
+      "encargo": "Agranda los objetivos tactiles a 44 px y agrega foco visible en la pantalla de viaje."
+    },
+    {
+      "id": "lista",
+      "rol": "builder",
+      "archivos": [
+        "src/Lista.tsx"
+      ],
+      "verificar": "npm run typecheck",
+      "encargo": "Agrega un estado vacio y un esqueleto de carga a la lista. Sin modelo: decide el enrutador."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "ola": "20261128-003244",
+  "modo": "paralelo",
+  "plan": "tres pasos de diseno de interaccion, un archivo por bot (ver bench/olas/ejemplo.json para el formato)",
+  "nota": "Datos tal como los midio ola.py. La cuota de Claude incluye a otra sesion que corria a la vez: no es atribuible a la ola.",
+  "pasos": [
+    {
+      "id": "perfil",
+      "rol": "builder",
+      "proveedor": "claude",
+      "modelo": "sonnet",
+      "esfuerzo": null,
+      "elegido_por": "usuario",
+      "rama": "ola/20261128-003244-perfil",
+      "codigo": 0,
+      "duracion_s": 65.7,
+      "modelos": [
+        "claude-sonnet-5-5"
+      ],
+      "turnos": 22,
+      "entrada": 14,
+      "cache_leida": 295786,
+      "cache_escrita": 43666,
+      "cache_escrita_1h": 43666,
+      "salida": 8342,
+      "razonamiento": 1057,
+      "duracion_ms": 57616,
+      "error": false
+    },
+    {
+      "id": "viaje",
+      "rol": "builder",
+      "proveedor": "codex",
+      "modelo": "gpt-6.1-terra",
+      "esfuerzo": "medium",
+      "elegido_por": "usuario",
+      "rama": "ola/20261128-003244-viaje",
+      "codigo": 0,
+      "duracion_s": 67.5,
+      "modelos": [
+        "gpt-6.1-terra"
+      ],
+      "turnos": 5,
+      "entrada": 25746,
+      "cache_leida": 146432,
+      "cache_escrita": 0,
+      "cache_escrita_1h": 0,
+      "salida": 1392,
+      "razonamiento": 89,
+      "duracion_ms": 64628,
+      "error": false
+    },
+    {
+      "id": "lineas",
+      "rol": "builder",
+      "proveedor": "antigravity",
+      "modelo": "gemini-4-hydrogen-medium",
+      "esfuerzo": null,
+      "elegido_por": "usuario",
+      "rama": "ola/20261128-003244-lineas",
+      "codigo": 0,
+      "duracion_s": 147.8,
+      "modelos": [],
+      "turnos": 1,
+      "entrada": 74018,
+      "cache_leida": 447420,
+      "cache_escrita": 0,
+      "cache_escrita_1h": 0,
+      "salida": 15637,
+      "razonamiento": 7367,
+      "duracion_ms": 142603,
+      "error": false
+    }
+  ],
+  "resumen": {
+    "pasos": 3,
+    "resueltos_sin_error": 3,
+    "duracion_pared_s": 147.8,
+    "suma_duraciones_s": 281.0,
+    "aceleracion": 1.9,
+    "tokens": {
+      "entrada": 99778,
+      "cache_leida": 889638,
+      "cache_escrita": 43666,
+      "cache_escrita_1h": 43666,
+      "salida": 25371,
+      "razonamiento": 8513
+    },
+    "cuota_gastada": {
+      "codex": {
+        "5h": 1.0,
+        "semana": 0.0
+      },
+      "antigravity": {
+        "5h": 1.0,
+        "semana": 0.0
+      },
+      "claude": {
+        "5h": 2.0,
+        "semana": 0.0
+      }
+    }
+  }
+}
