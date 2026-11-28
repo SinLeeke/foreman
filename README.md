@@ -38,7 +38,8 @@ publicables se agregarán aquí con su método.
 | Pieza | Qué hace |
 |---|---|
 | `core/foreman/cuota.py` | Lee el porcentaje de cuota que queda en la ventana de 5 h y en la semanal de Claude, Codex y Antigravity. |
-| `core/foreman/enrutar.py` | Elige proveedor y modelo para un rol según la dificultad y la cuota; descarta a quien tenga poca cuota o no tenga la CLI. |
+| `core/foreman/enrutar.py` | Elige proveedor y modelo para un rol según la dificultad y la cuota; descarta a quien tenga poca cuota o no tenga la CLI. Respeta el modelo que elijas a mano. |
+| `core/foreman/modelos.py` | Lista los modelos que ofrece cada CLI (Claude, Codex y Antigravity) y valida una elección manual. |
 | `core/foreman/turnos.py` | Hook de Claude Code: cuenta los turnos de cada subagente, avisa al 60/80/100 % y corta al pasarse. |
 | `core/foreman/guarda.py` | Hook de Claude Code: un subagente solo edita los archivos asignados a su paso. |
 | `core/foreman/traspaso.py` | Valida los traspasos entre agentes contra `core/esquemas/traspaso.schema.json`. |
@@ -62,6 +63,22 @@ claude --plugin-dir plugins/foreman             # Claude Code con el plugin carg
 ```
 
 El plugin llama a los scripts de `core/` con rutas relativas, así que úsalo desde una copia completa del repo.
+
+## Elegir el modelo a mano
+
+El enrutador elige solo, pero puedes fijar qué modelo planea, programa o hace scout, con cualquier modelo que
+ofrezcan tus CLI:
+
+```bash
+python core/foreman/modelos.py                                  # lo que ofrece cada CLI ahora mismo
+python core/foreman/enrutar.py arquitecto --modelo codex:gpt-6.2-astra:high
+python core/foreman/enrutar.py scout --modelo antigravity:gemini-4-hydrogen-low
+```
+
+El formato es `proveedor:modelo[:esfuerzo]`. En Antigravity el esfuerzo va dentro del nombre del modelo
+(`gemini-4-neon-medium`); en Claude y Codex va aparte. Para dejarlo fijo, usa las opciones `modelo_scout`,
+`modelo_builder` y `modelo_arquitecto` del plugin. Si el modelo no existe en esa CLI, el enrutador lo dice y no elige
+otro por su cuenta; si a ese proveedor le queda poca cuota, lo usa igual y avisa.
 
 ## Créditos
 
