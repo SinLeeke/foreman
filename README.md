@@ -20,18 +20,67 @@
 ## Qué hace
 
 Si pagas varias suscripciones de agentes de IA, cada una tiene su propio límite de uso, y lo normal es gastar una
-hasta agotarla mientras las otras sobran. foreman las trata como una cuadrilla:
+hasta agotarla mientras las otras sobran. Además, casi siempre se usa el modelo más caro para todo, aunque la tarea
+no lo necesite. foreman trata a tus agentes como una cuadrilla de obra: **un jefe planifica y reparte**, y cada
+paso va a un rol (scout que ubica código, builder que programa, arquitecto que decide) con el modelo que alcanza
+para ese trabajo.
 
-- **Orquesta.** Un jefe planifica y reparte. Cada paso va a un rol (scout que ubica código, builder que programa,
-  arquitecto que decide) y el enrutador elige el proveedor y el modelo para ese rol según la dificultad y la
-  cuota que le queda a cada uno.
-- **Busca gastar menos cuota.** Lee cuánto le queda a cada suscripción, limita los turnos de cada subagente,
-  le impide editar archivos fuera de su paso y pasa el trabajo entre agentes con un traspaso corto en vez de
-  repetir todo el contexto.
+Para no derrochar tokens, cada pieza ataca un gasto concreto:
 
-**Estado:** en construcción, pieza por pieza. **Todavía no hemos medido si foreman ahorra tokens o cuota** frente a
-usar un solo agente. El banco de pruebas (`bench/`) existe justamente para medirlo, y cuando haya resultados
-publicables se agregarán aquí con su método.
+<table>
+  <tr>
+    <td width="200" align="center"><img src="docs/readme/cuota.gif" alt="Barra de cuota que baja" width="180"></td>
+    <td><b>Mira la cuota antes de repartir.</b> Lee cuánto le queda a cada suscripción en la ventana de 5 h y en
+    la semanal (<code>cuota.py</code>). A quien le queda poca no se le asigna trabajo, y el resto se reparte entre
+    las otras.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/readme/obra.gif" alt="Tres obreros martillan por turnos" width="180"></td>
+    <td><b>Reparte por rol, no "el mejor modelo para todo".</b> El enrutador (<code>enrutar.py</code>) manda lo
+    fácil a modelos baratos y deja los caros para lo difícil o para cuando algo falló. Tú puedes fijar el modelo
+    de cada rol.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/readme/turnos.gif" alt="Cuenta regresiva 3, 2, 1" width="180"></td>
+    <td><b>Turnos contados.</b> Cada subagente tiene un tope de llamadas a herramientas, con avisos al 60, 80 y
+    100 %, una sola extensión y después solo puede escribir su traspaso (<code>turnos.py</code>). Una tarea
+    trabada no se come la cuota dando vueltas.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/readme/guarda.gif" alt="Escudo alrededor de un personaje" width="180"></td>
+    <td><b>Cada uno en lo suyo.</b> Un subagente solo puede editar los archivos asignados a su paso
+    (<code>guarda.py</code>): nada de "ya que estaba, arreglé esto otro", que después hay que revisar o
+    deshacer.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/readme/traspaso.gif" alt="Plataforma de teletransporte" width="180"></td>
+    <td><b>Traspasos cortos.</b> Cuando el trabajo pasa de un agente a otro, va en un traspaso breve con un formato
+    validado (<code>traspaso.py</code>) en vez de copiar toda la conversación al siguiente.</td>
+  </tr>
+</table>
+
+## Lo que medimos (y lo que no)
+
+<p align="center"><img src="docs/readme/tests.gif" alt="Medalla: TESTS OK, 50 de 50" width="300"></p>
+
+La apuesta de foreman es que **el modelo más barato que alcanza la calidad gasta mucho menos que el más caro**.
+Eso sí lo medimos, con tareas reales y pruebas ocultas que el agente no ve (`bench/`):
+
+<p align="center"><img src="docs/readme/graficos/tokens-durableq.svg" alt="Tokens de salida por modelo en la tarea durableq: Terra medium 5.370, Sol medium 14.614, Sol xhigh 25.442, Hydrogen medium 32.575, Sonnet high 34.486, Neon medium 36.849; todos 50/50" width="760"></p>
+
+En una tarea multiarchivo, los seis modelos pasaron las 50 pruebas ocultas. Dentro de Codex, GPT-6.1 Terra lo
+resolvió con 5.370 tokens de salida y GPT-6.2 Sol en esfuerzo xhigh con 25.442: casi cinco veces más para el mismo
+resultado de pruebas (en la rúbrica de calidad, Terra sacó 9/10 y Sol 10/10).
+
+<p align="center"><img src="docs/readme/graficos/cuota-numeric-range.svg" alt="Cuota de 5 h de Codex gastada en 3 corridas: Terra medium 4 %, Sol medium 12 %, Sol xhigh 18 %" width="760"></p>
+
+En una tarea media, con tres corridas por modelo, Terra gastó el 4 % de la ventana de 5 h de Codex y Sol xhigh
+el 18 %, todas correctas.
+
+**Lo que todavía no sabemos:** estos gráficos comparan modelos, no a foreman contra usar un solo agente. **No
+hemos medido aún si foreman, en conjunto, ahorra tokens o cuota.** Son pocas corridas, de pocas tareas, y las
+lecturas de cuota son aproximadas. El banco está para medir eso; cuando haya resultados se publicarán aquí con su
+método.
 
 ## Qué hay en el repo
 
@@ -86,8 +135,9 @@ otro por su cuenta; si a ese proveedor le queda poca cuota, lo usa igual y avisa
 - [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills): base de las reglas del builder.
 - [graphify](https://graphify.com): el mapa del repo que usan los scouts.
 - [logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) (MIT): proceso y herramientas con que se diseñó el logo.
-- [pixelfx](https://github.com/patch-gg/pixelfx) (MIT): la animación de la obra se hizo con su motor de efectos;
-  el código está en `docs/readme/fuente/obra-foreman.js`.
+- [pixelfx](https://github.com/patch-gg/pixelfx) (MIT): todas las animaciones. La de la obra es propia, hecha con
+  su motor (`docs/readme/fuente/obra-foreman.js`); las demás son efectos de su biblioteca, algunos con otros
+  colores o textos.
 - [more-itertools](https://github.com/more-itertools/more-itertools) (MIT): las tareas de `bench/tareas/` usan
   su código y sus pruebas.
 
