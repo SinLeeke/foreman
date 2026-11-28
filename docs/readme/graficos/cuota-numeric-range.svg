@@ -1,25 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 274" width="760" height="274" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Lo que se paga con una suscripción es cuota">
-<rect width="760" height="274" rx="12" fill="#0D1117"/>
-<text x="24" y="36" fill="#E6EDF3" font-size="18" font-weight="600">Lo que se paga con una suscripción es cuota</text>
-<text x="24" y="60" fill="#8B949E" font-size="13">Codex, tarea media (numeric_range): % de la ventana de 5 h gastado en 3 corridas, las 9 correctas</text>
-<line x1="230" y1="82" x2="230" y2="194" stroke="#21262D"/>
-<text x="230" y="210" fill="#8B949E" font-size="11" text-anchor="middle">0 %</text>
-<line x1="325" y1="82" x2="325" y2="194" stroke="#21262D"/>
-<text x="325" y="210" fill="#8B949E" font-size="11" text-anchor="middle">5 %</text>
-<line x1="420" y1="82" x2="420" y2="194" stroke="#21262D"/>
-<text x="420" y="210" fill="#8B949E" font-size="11" text-anchor="middle">10 %</text>
-<line x1="515" y1="82" x2="515" y2="194" stroke="#21262D"/>
-<text x="515" y="210" fill="#8B949E" font-size="11" text-anchor="middle">15 %</text>
-<line x1="610" y1="82" x2="610" y2="194" stroke="#21262D"/>
-<text x="610" y="210" fill="#8B949E" font-size="11" text-anchor="middle">20 %</text>
-<text x="218" y="109" fill="#E6EDF3" font-size="13" text-anchor="end">GPT-6.1 Terra · medium</text>
-<rect x="230" y="96" width="76.0" height="20" rx="4" fill="#10A37F"/>
-<text x="314.0" y="110" fill="#E6EDF3" font-size="12" font-weight="600">4 %<tspan fill="#8B949E" font-weight="400"></tspan></text>
-<text x="218" y="143" fill="#E6EDF3" font-size="13" text-anchor="end">GPT-6.2 Sol · medium</text>
-<rect x="230" y="130" width="228.0" height="20" rx="4" fill="#10A37F"/>
-<text x="466.0" y="144" fill="#E6EDF3" font-size="12" font-weight="600">12 %<tspan fill="#8B949E" font-weight="400"></tspan></text>
-<text x="218" y="177" fill="#E6EDF3" font-size="13" text-anchor="end">GPT-6.2 Sol · xhigh</text>
-<rect x="230" y="164" width="342.0" height="20" rx="4" fill="#10A37F"/>
-<text x="580.0" y="178" fill="#E6EDF3" font-size="12" font-weight="600">18 %<tspan fill="#8B949E" font-weight="400"></tspan></text>
-<text x="24" y="234" fill="#8B949E" font-size="11">Lectura de cuota aproximada y compartida con otros procesos, 27-11-2026.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 326" width="900" height="326" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Lo que se paga con una suscripción es cuota">
+<rect width="900" height="326" rx="14" fill="#0D1117"/>
+<rect x="1" y="1" width="898" height="324" rx="13" fill="none" stroke="#21262D"/>
+<rect x="0" y="0" width="900" height="6" rx="3" fill="#F5B800"/><path d="M6 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M22 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M38 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M54 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M70 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M86 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M102 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M118 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M134 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M150 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M166 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M182 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M198 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M214 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M230 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M246 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M262 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M278 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M294 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M310 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M326 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M342 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M358 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M374 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M390 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M406 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M422 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M438 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M454 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M470 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M486 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M502 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M518 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M534 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M550 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M566 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M582 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M598 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M614 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M630 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M646 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M662 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M678 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M694 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M710 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M726 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M742 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M758 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M774 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M790 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M806 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M822 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M838 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M854 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M870 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/><path d="M886 0 l6 0 l-6 6 l-6 0 Z" fill="#1B1B1F"/>
+<text x="28" y="42" fill="#E6EDF3" font-size="20" font-weight="700">Lo que se paga con una suscripción es cuota</text>
+<text x="28" y="66" fill="#8B949E" font-size="13">Codex, tarea media (numeric_range): ventana de 5 h gastada en 3 corridas. Las 9 corridas, correctas.</text>
+<text x="262" y="98" fill="#8B949E" font-size="11" letter-spacing=".5">CADA CELDA = 1 % DE LA VENTANA DE 5 H</text>
+<rect x="16" y="104" width="868" height="46" rx="8" fill="#161B22"/>
+<g shape-rendering="crispEdges"><rect x="31" y="121" width="6" height="2" fill="#6FE0BD"/><rect x="29" y="123" width="10" height="4" fill="#6FE0BD"/><rect x="33" y="121" width="2" height="6" fill="#FFFFFF" opacity=".6"/><rect x="28" y="127" width="12" height="2" fill="#10A37F"/></g>
+<text x="52" y="132" fill="#E6EDF3" font-size="13.5">GPT-6.1 Terra · medium</text>
+<rect x="258" y="110" width="446" height="30" rx="5" fill="none" stroke="#4C5466" stroke-width="2"/><rect x="705" y="120" width="5" height="10" rx="1" fill="#4C5466"/>
+<rect x="262" y="114" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="284" y="114" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="306" y="114" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="328" y="114" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="350" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="372" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="394" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="416" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="438" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="460" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="482" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="504" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="526" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="548" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="570" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="592" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="614" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="636" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="658" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="680" y="114" width="18" height="22" rx="2" fill="#2A3140"/>
+<text x="726" y="132" fill="#E6EDF3" font-size="16" font-weight="800">4 %</text>
+<g shape-rendering="crispEdges"><rect x="31" y="173" width="6" height="2" fill="#6FE0BD"/><rect x="29" y="175" width="10" height="4" fill="#6FE0BD"/><rect x="33" y="173" width="2" height="6" fill="#FFFFFF" opacity=".6"/><rect x="28" y="179" width="12" height="2" fill="#10A37F"/></g>
+<text x="52" y="184" fill="#E6EDF3" font-size="13.5">GPT-6.2 Sol · medium</text>
+<rect x="258" y="162" width="446" height="30" rx="5" fill="none" stroke="#4C5466" stroke-width="2"/><rect x="705" y="172" width="5" height="10" rx="1" fill="#4C5466"/>
+<rect x="262" y="166" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="284" y="166" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="306" y="166" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="328" y="166" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="350" y="166" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="372" y="166" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="394" y="166" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="416" y="166" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="438" y="166" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="460" y="166" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="482" y="166" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="504" y="166" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="526" y="166" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="548" y="166" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="570" y="166" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="592" y="166" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="614" y="166" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="636" y="166" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="658" y="166" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="680" y="166" width="18" height="22" rx="2" fill="#2A3140"/>
+<text x="726" y="184" fill="#E6EDF3" font-size="16" font-weight="800">12 %</text>
+<rect x="16" y="208" width="868" height="46" rx="8" fill="#161B22"/>
+<g shape-rendering="crispEdges"><rect x="31" y="225" width="6" height="2" fill="#6FE0BD"/><rect x="29" y="227" width="10" height="4" fill="#6FE0BD"/><rect x="33" y="225" width="2" height="6" fill="#FFFFFF" opacity=".6"/><rect x="28" y="231" width="12" height="2" fill="#10A37F"/></g>
+<text x="52" y="236" fill="#E6EDF3" font-size="13.5">GPT-6.2 Sol · xhigh</text>
+<rect x="258" y="214" width="446" height="30" rx="5" fill="none" stroke="#4C5466" stroke-width="2"/><rect x="705" y="224" width="5" height="10" rx="1" fill="#4C5466"/>
+<rect x="262" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="284" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="306" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="328" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="350" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="372" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="394" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="416" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="438" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="460" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="482" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="504" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="526" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="548" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="570" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="592" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="614" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="636" y="218" width="18" height="22" rx="2" fill="#10A37F"/>
+<rect x="658" y="218" width="18" height="22" rx="2" fill="#2A3140"/>
+<rect x="680" y="218" width="18" height="22" rx="2" fill="#2A3140"/>
+<text x="726" y="236" fill="#E6EDF3" font-size="16" font-weight="800">18 %</text>
+<rect x="784" y="219" width="78" height="22" rx="11" fill="#F5B800"/><text x="823" y="234" fill="#1B1B1F" font-size="12.5" font-weight="800" text-anchor="middle">×4,5 Terra</text>
+<text x="28" y="292" fill="#8B949E" font-size="11.5">Lectura de cuota aproximada y compartida con otros procesos, 27-11-2026. ×4,5 = 18 % / 4 %.</text>
 </svg>
