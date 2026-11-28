@@ -1,5 +1,5 @@
 import { hex, mix } from "../../core/index.js";
-import { WORKERS, worker, hitPoint, impact, sheet, floor, swing } from "./_foreman.js";
+import { WORKERS, worker, hitPoint, impact, sheet, floor, swing, codeBlock } from "./_foreman.js";
 
 // Turnos contados: cada golpe gasta un turno; aviso al 60 y 80 %, tope al 100 % y entonces escribe su traspaso.
 export const meta = {
@@ -16,9 +16,10 @@ export function draw(p, t, o) {
   let pose = "idle";
   if (t >= INICIO && t < FIN) pose = swing(((t - INICIO) % PASO) / PASO);
   else if (t >= FIN + 0.3) pose = "hold";
-  worker(p, w, x, pose, { tool: t < FIN + 0.3 });
   const [hx] = hitPoint(w, x);
-  for (let i = 0; i < TOPE; i++) impact(p, hx, -6, t - (INICIO + i * PASO + 0.6 * PASO), w.vest[1], o.seed, i);
+  const tope = codeBlock(p, hx + 8, 32, 16, Math.ceil((n * 6) / TOPE), 4);
+  worker(p, w, x, pose, { tool: t < FIN + 0.3 });
+  for (let i = 0; i < TOPE; i++) impact(p, hx, tope, t - (INICIO + i * PASO + 0.6 * PASO), w.vest[1], o.seed, i);
   p.text(w.name, x, 5, hex(w.vest[2]), { font: "mini", align: "center" });
 
   const pct = (n / TOPE) * 100; // contador de turnos

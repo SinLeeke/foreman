@@ -1,5 +1,5 @@
 import { hex } from "../../core/index.js";
-import { WORKERS, worker, hitPoint, impact, sheet, floor, swing } from "./_foreman.js";
+import { WORKERS, worker, hitPoint, impact, sheet, floor, swing, codeBlock } from "./_foreman.js";
 
 // Traspaso corto: al lado del primero hay una pila con toda la conversacion; al siguiente le pasa una sola hoja.
 export const meta = {
@@ -20,6 +20,7 @@ export function draw(p, t, o) {
   let pose = t >= VUELO[1] ? "hold" : "idle";
   const g = GOLPES.findLast((g) => t >= g - 0.33);
   if (g !== undefined) pose = swing(Math.min(1, (t - (g - 0.33)) / 0.55));
+  const [hx] = hitPoint(x, DER), tope = codeBlock(p, hx + 6, 28, 12, 1 + GOLPES.filter((g) => t >= g).length, 6);
   worker(p, x, DER, pose);
   if (t >= VUELO[1] && t < GOLPES[0] - 0.33) sheet(p, DER + 12, -30, 10, 13);
   if (t >= VUELO[0] && t < VUELO[1]) {
@@ -29,7 +30,7 @@ export function draw(p, t, o) {
     sheet(p, sx, sy, 10, 13);
     p.text("1 HOJA", sx + 5, sy - 9, hex("#fff1c0"), { font: "mini", align: "center" });
   }
-  GOLPES.forEach((g, n) => { const [hx] = hitPoint(x, DER); impact(p, hx, -6, t - g, x.vest[1], o.seed, n); });
+  GOLPES.forEach((g, n) => impact(p, hx, tope, t - g, x.vest[1], o.seed, n));
   p.text(c.name, IZQ, 5, hex(c.vest[2]), { font: "mini", align: "center" });
   p.text(x.name, DER, 5, hex(x.vest[2]), { font: "mini", align: "center" });
 }

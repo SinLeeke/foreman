@@ -1,5 +1,5 @@
 import { hex } from "../../core/index.js";
-import { WORKERS, worker, heightOf, hitPoint, impact, sheet, quotaBar, zzz, floor, swing } from "./_foreman.js";
+import { WORKERS, worker, heightOf, hitPoint, impact, sheet, quotaBar, zzz, floor, swing, codeBlock } from "./_foreman.js";
 
 // Cuota: el jefe revisa la barra de cada uno; al de 9 % no le da trabajo (duerme) y la tarea va al que tiene mas.
 export const meta = {
@@ -19,6 +19,8 @@ export function draw(p, t, o) {
       const g = GOLPES.findLast((g) => t >= g - 0.33);
       pose = g === undefined ? "hold" : swing(Math.min(1, (t - (g - 0.33)) / 0.55));
     }
+    const [hx] = hitPoint(w, x), hechos = i === ELEGIDO ? GOLPES.filter((g) => t >= g).length : 0;
+    const tope = codeBlock(p, hx + 6, 28, 12, 1 + hechos, 2 + i);
     worker(p, w, x, pose, { dy: pct < 25 ? 1 : 0 });
     const by = Math.min(top, -36) - 16;
     quotaBar(p, x, by, pct, w.vest, { blink: true, t });
@@ -30,7 +32,7 @@ export function draw(p, t, o) {
     }
     if (pct < 25) zzz(p, x + 8, top - 2, t);
     p.text(w.name, x, 5, hex(w.vest[2]), { font: "mini", align: "center" });
-    if (i === ELEGIDO) GOLPES.forEach((g, n) => { const [hx] = hitPoint(w, x); impact(p, hx, -6, t - g, w.vest[1], o.seed, n); });
+    if (i === ELEGIDO) GOLPES.forEach((g, n) => impact(p, hx, tope, t - g, w.vest[1], o.seed, n));
   });
   if (t >= 0.55 && t < VUELO[1]) { // la tarea vuela al elegido
     const u = Math.max(0, (t - VUELO[0]) / (VUELO[1] - VUELO[0])), [, x] = EQUIPO[ELEGIDO];

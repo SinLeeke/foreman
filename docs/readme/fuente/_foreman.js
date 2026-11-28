@@ -183,3 +183,29 @@ export function floor(p, x0 = -120, x1 = 120) {
   p.rect(x0, -1, x1 - x0, 1, hex("#2b2f3a"));
   for (let x = x0 + 4; x < x1; x += 12) p.px(x, -3, hex("#a9b3c8"));
 }
+
+const SINTAXIS = ["#c792ea", "#82aaff", "#c3e88d", "#f78c6c", "#89ddff", "#ffcb6b"];
+/**
+ * Bloque de codigo apoyado en el piso: losa con fondo de editor y renglones de colores.
+ * x centro, w x h en px, lineas = cuantas lineas de codigo se ven (crecen con cada golpe), seed para el largo de cada linea.
+ * Devuelve la y de su cara superior (donde pega el martillo).
+ */
+export function codeBlock(p, x, w = 30, h = 14, lineas = 3, seed = 1, { flash = 0 } = {}) {
+  const x0 = Math.round(x - w / 2), y0 = -6 - h;
+  p.rect(x0 - 1, y0 - 1, w + 2, h + 2, INK);
+  p.rect(x0, y0, w, h, hex("#1e2433"));
+  p.rect(x0, y0, w, 2, hex("#3a4258"));
+  p.rect(x0, y0 + 2, 3, h - 2, hex("#151a26"));
+  const R = rng(seed, 5, 3), max = Math.floor((h - 4) / 2);
+  for (let i = 0; i < Math.min(lineas, max); i++) {
+    let cx = x0 + 5 + (i % 3 === 1 ? 2 : 0);
+    const fin = x0 + w - 3;
+    for (let k = 0; k < 3 && cx < fin; k++) {
+      const largo = Math.min(fin - cx, 3 + Math.floor(R.next() * 7));
+      p.rect(cx, y0 + 4 + i * 2, largo, 1, hex(SINTAXIS[Math.floor(R.next() * SINTAXIS.length)]));
+      cx += largo + 2;
+    }
+  }
+  if (flash > 0) p.rect(x0, y0, w, h, hex("#ffffff"), 0.6 * flash);
+  return y0;
+}
