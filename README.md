@@ -120,10 +120,13 @@ python core/foreman/cuota.py --tabla    # cuánta cuota le queda a cada suscripc
 | Mirar la cuota, elegir modelo y repartir por rol | ✅ | ✅ | ✅ | ✅ |
 | Elegir a mano el modelo de cada rol | ✅ | ✅ | ✅ | ✅ |
 | Validar traspasos | ✅ | ✅ | ✅ | ✅ |
-| Turnos contados y guarda de archivos (hooks) | ✅ | — | — | — |
+| Turnos contados y guarda de archivos (hooks) | ✅ | ⏳ | ✅ | — |
 
-Los hooks de turnos y de guarda existen hoy solo como plugin de Claude Code. Codex y Antigravity tienen su propio
-sistema de plugins y hooks, pero todavía no los adaptamos ni los probamos ahí.
+Los hooks no dependen de que el modelo obedezca: la propia CLI bloquea la acción. En **Antigravity** están adaptados y
+probados con la CLI real: un builder que intentó editar un archivo no asignado fue bloqueado y su archivo asignado sí
+se editó. Ahí no se muestran los avisos de turnos al 60 y 80 % (su `PostToolUse` no admite mensajes), pero el tope sí
+bloquea. En **Codex** (⏳) el traductor y sus pruebas están listos en la rama `feat/hooks-codex`, a la espera de la
+prueba real con la CLI.
 
 ### Claude Code
 
@@ -147,6 +150,9 @@ con el comando correcto y validar el traspaso.
 2. Reemplaza `$FOREMAN` por la ruta donde clonaste foreman (por ejemplo `C:/Users/tu-usuario/foreman`).
 3. Abre `codex` o `agy` en tu proyecto y pídele la tarea normalmente, por ejemplo: *"reparte esta tarea con
    foreman: agrega validación al formulario de registro"*.
+
+Para que además tengan turnos contados y guarda de archivos, en Antigravity instala los hooks siguiendo
+`plugins/foreman/antigravity/README.md`; solo se activan en los procesos que lanza foreman (`FOREMAN_ROL`).
 
 Lo probamos así con los dos: ante *"¿a quién le tocaría un builder de dificultad media?"*, Codex y Antigravity
 ejecutaron el enrutador de foreman y respondieron con su resultado.
